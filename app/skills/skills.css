@@ -105,12 +105,22 @@
   overflow: hidden;
   font-family: var(--font-pixel), monospace;
   line-height: 1;
-  box-shadow: inset -3px -3px 0 rgba(0, 0, 0, 0.25), inset 3px 3px 0 rgba(255, 255, 255, 0.25);
+  box-shadow:
+    inset -3px -3px 0 rgba(0, 0, 0, 0.25),
+    inset 3px 3px 0 rgba(255, 255, 255, 0.25);
 }
 
-.skill-badge.is-short { font-size: 0.75rem; }
-.skill-badge.is-medium { font-size: 0.5rem; }
-.skill-badge.is-long { font-size: 0.4rem; }
+.skill-badge.is-short {
+  font-size: 0.75rem;
+}
+
+.skill-badge.is-medium {
+  font-size: 0.5rem;
+}
+
+.skill-badge.is-long {
+  font-size: 0.4rem;
+}
 
 .skill-detail {
   align-self: start;
@@ -150,9 +160,7 @@
 .skill-detail-meta {
   display: grid;
   gap: 0.5rem;
-  margin: 0 0 0.8rem;
-  padding-bottom: 0.8rem;
-  border-bottom: 1px solid #444;
+  margin: 0;
 }
 
 .skill-detail-meta > div {
@@ -163,16 +171,17 @@
 
 .skill-detail-meta dt {
   color: #aaa;
-  font-family: "DotGothic16", var(--font-pixel), monospace;
+  font-family: var(--font-dot), var(--font-pixel), monospace;
   font-size: 0.85rem;
 }
 
 .skill-detail-meta dd {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 0.6rem;
   margin: 0;
-  font-family: "DotGothic16", var(--font-pixel), monospace;
+  font-family: var(--font-dot), var(--font-pixel), monospace;
   font-size: 0.95rem;
 }
 
@@ -200,12 +209,85 @@
   font-size: 0.65rem;
 }
 
-.skill-detail-desc {
+.skills-works-link {
+  margin-top: 1rem;
+}
+
+.skill-level-label {
+  color: #ccc;
+  font-family: var(--font-dot), var(--font-pixel), monospace;
+  font-size: 0.8rem;
+}
+
+.skills-legend {
+  margin-top: 1rem;
+  color: #404040;
+  font-family: var(--font-dot), var(--font-pixel), monospace;
+  font-size: 0.8rem;
+}
+
+.skills-legend summary {
+  cursor: pointer;
+  width: fit-content;
+}
+
+.skills-legend ol {
+  display: grid;
+  gap: 0.2rem;
+  margin: 0.5rem 0 0;
+  padding: 0.6rem 0.75rem;
+  list-style: none;
+  background: #b0b0b0;
+  border: 2px solid;
+  border-color: #555 #fff #fff #555;
+}
+
+.skills-legend-level {
+  display: inline-block;
+  width: 2.6rem;
+  color: #2a6b12;
+}
+
+.skill-works {
+  margin-top: 0.8rem;
+  padding-top: 0.75rem;
+  border-top: 2px solid #3a2a55;
+}
+
+.skill-works-heading {
+  margin: 0 0 0.4rem;
+  color: #ffff55;
+  font-size: 0.65rem;
+}
+
+.skill-works ul {
+  display: grid;
+  gap: 0.3rem;
   margin: 0;
-  color: #ddd;
-  font-family: "DotGothic16", var(--font-pixel), monospace;
-  font-size: 0.95rem;
-  line-height: 1.7;
+  padding: 0;
+  list-style: none;
+}
+
+.skill-works a {
+  color: #7ec8f0;
+  font-family: var(--font-dot), var(--font-pixel), monospace;
+  font-size: 0.9rem;
+}
+
+.skill-works a::before {
+  content: "▶ ";
+  font-size: 0.6rem;
+}
+
+.skill-works a:hover {
+  color: #fff;
+}
+
+.skills-note {
+  margin: -0.4rem 0 0.8rem;
+  color: #404040;
+  font-family: var(--font-dot), var(--font-pixel), monospace;
+  font-size: 0.85rem;
 }
 
 @media (min-width: 768px) {
@@ -240,8 +322,4 @@
     width: 64px;
     height: 64px;
   }
-}
-
-.skills-works-link {
-  margin-top: 1rem;
 }

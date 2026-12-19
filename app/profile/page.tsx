@@ -1,8 +1,12 @@
-import Link from "next/link";
+import { BackToTitle } from "../_components/BackToTitle";
+import { ExternalLink } from "../_components/ExternalLink";
+import { githubProfileUrl, xProfileUrl } from "../_components/links";
 import { PlayerHead } from "../_game/PlayerHead";
+import { ProfileTimeline } from "./ProfileTimeline";
 import "./profile.css";
 
 const experienceLevel = 21;
+const experienceProgress = 70;
 
 const profileDetails = [
   { label: "職業", value: "大学生 / 建築学科 / KUNキッズ" },
@@ -14,20 +18,15 @@ const profileDetails = [
 const timelineEvents = [
   { date: "2022.12.04", period: "高校２年の冬", title: "らーす鯖の開発が始まる。", color: "green" },
   { date: "2024.04", period: "大学に入学", title: "プログラミングに興味を持ち始める。", color: "purple" },
-  {
-    date: "2024.11",
-    period: "大学１年の冬",
-    title: "50人クラフトのコマンド勢に憧れ、プラグインの勉強を始める。",
-    color: "pink",
-  },
+  { date: "2024.11", period: "大学１年の冬", title: "50人クラフトのコマンド勢に憧れ、プラグインの勉強を始める。", color: "pink" },
   { date: "2025.05.05", period: "大学２年のゴールデンウイーク", title: "50人クラフトのメンバーシップに入る。", color: "blue" },
   { date: "2025.09", period: "大学２年の夏", title: "50人クラフトのコマンド勢採用に応募したが不採用となる。", color: "red" },
   { date: "2026.07.27", period: "大学３年の夏", title: "らーす鯖のモデレーターと開発メンバーを引退。", color: "green" },
 ] as const;
 
 const socialLinks = [
-  { href: "https://twitter.com/kaz_tti", label: "X (Twitter)" },
-  { href: "https://github.com/kaztti", label: "GitHub" },
+  { href: xProfileUrl, label: "X (Twitter)" },
+  { href: githubProfileUrl, label: "GitHub" },
 ];
 
 export default function ProfilePage() {
@@ -47,11 +46,11 @@ export default function ProfilePage() {
               className="profile-xp-bar"
               role="progressbar"
               aria-label={`Experience Level ${experienceLevel}`}
-              aria-valuenow={70}
+              aria-valuenow={experienceProgress}
               aria-valuemin={0}
               aria-valuemax={100}
             >
-              <div className="profile-xp-fill" />
+              <div className="profile-xp-fill" style={{ width: `${experienceProgress}%` }} />
             </div>
             <p className="profile-level-label">Experience Level</p>
           </div>
@@ -59,9 +58,7 @@ export default function ProfilePage() {
           <ul className="profile-sns" aria-label="SNS">
             {socialLinks.map(({ href, label }) => (
               <li key={href}>
-                <a href={href} target="_blank" rel="noopener noreferrer" className="adv-link-button">
-                  {label} <span aria-hidden="true">↗</span>
-                </a>
+                <ExternalLink href={href}>{label}</ExternalLink>
               </li>
             ))}
           </ul>
@@ -86,24 +83,12 @@ export default function ProfilePage() {
             <h2 id="profile-history-heading" className="profile-heading">
               これまでの歩み
             </h2>
-            <ol className="profile-timeline">
-              {timelineEvents.map(({ date, period, title, color }) => (
-                <li key={date} className={`profile-event dot-${color}`}>
-                  <p className="profile-event-date">
-                    <time>{date}</time>
-                    <span>{period}</span>
-                  </p>
-                  <p className="profile-event-title">{title}</p>
-                </li>
-              ))}
-            </ol>
+            <ProfileTimeline events={timelineEvents} />
           </section>
         </div>
       </div>
 
-      <Link href="/" className="mc-button compact-button">
-        タイトルに戻る
-      </Link>
+      <BackToTitle />
     </main>
   );
 }

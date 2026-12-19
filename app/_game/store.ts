@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from "react";
+import { latestWorkId } from "../works/data";
 import { advancements, type AdvancementId } from "./advancements";
 
 export type Weather = "clear" | "rain" | "snow" | "thunder";
@@ -16,15 +17,24 @@ export interface GameState {
   unlocked: Partial<Record<AdvancementId, number>>;
   visited: string[];
   headClicks: number;
+  seenWork: string | null;
+  hintSeen: boolean;
+  hydrated: boolean;
   debug: boolean;
   overlay: Overlay;
   toasts: Toast[];
 }
 
 const storageKey = "kazutti-world-v2";
-const persistedKeys = ["weather", "time", "unlocked", "visited", "headClicks"] as const satisfies ReadonlyArray<
-  keyof GameState
->;
+const persistedKeys = [
+  "weather",
+  "time",
+  "unlocked",
+  "visited",
+  "headClicks",
+  "seenWork",
+  "hintSeen",
+] as const satisfies ReadonlyArray<keyof GameState>;
 
 const initialState: GameState = {
   weather: "clear",
@@ -32,6 +42,9 @@ const initialState: GameState = {
   unlocked: {},
   visited: [],
   headClicks: 0,
+  seenWork: null,
+  hintSeen: false,
+  hydrated: false,
   debug: false,
   overlay: null,
   toasts: [],
@@ -45,9 +58,9 @@ function loadState(): GameState {
     for (const key of persistedKeys) {
       if (saved[key] !== undefined) Object.assign(restored, { [key]: saved[key] });
     }
-    return { ...initialState, ...restored };
+    return { ...initialState, ...restored, hydrated: true };
   } catch {
-    return initialState;
+    return { ...initialState, hydrated: true };
   }
 }
 
@@ -112,12 +125,18 @@ export function unlock(id: AdvancementId) {
   }
 }
 
-export const pageRoutes = ["/", "/profile", "/skills", "/achievements", "/works"] as const;
+export function toggleDebug() {
+  setState((current) => ({ debug: !current.debug }));
+  unlock("debug");
+}
+
+const pageRoutes: readonly string[] = ["/", "/profile", "/skills", "/achievements", "/works"];
 
 export function visit(path: string) {
   if (!state.visited.includes(path)) {
     setState((current) => ({ visited: [...current.visited, path] }));
   }
+  if (path === "/works" && state.seenWork !== latestWorkId) setState({ seenWork: latestWorkId });
 
   unlock("welcome");
   if (path === "/profile") unlock("profile");

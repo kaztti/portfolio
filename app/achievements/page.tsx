@@ -1,56 +1,50 @@
-import Link from "next/link";
+import { BackToTitle } from "../_components/BackToTitle";
+import { ExternalLink } from "../_components/ExternalLink";
+import { ItemSprite } from "../_game/pixels";
 import { achievementSections, type Achievement } from "./data";
 import { Gallery } from "./Gallery";
+import "./achievements.css";
 
-type AchievementNodeProps = {
-  achievement: Achievement;
-};
-
-function AchievementNode({ achievement }: AchievementNodeProps) {
+function AchievementNode({ achievement }: { achievement: Achievement }) {
   const { date, description, highlights, icon, images, links, role, tags, title, type } = achievement;
 
   return (
     <article className="adv-node">
       <div className={`adv-icon-frame type-${type}`} aria-hidden="true">
-        {icon}
+        <ItemSprite icon={icon} size={32} />
       </div>
       <div className="adv-content">
         <h3 className={`adv-title title-${type}`}>{title}</h3>
+        {role && <p className="adv-role">{role}</p>}
 
-        {role && (
-          <p className="adv-role">{role}</p>
-        )}
-
-        {highlights?.length ? (
+        {highlights && (
           <ul className="adv-highlights">
             {highlights.map((highlight) => (
               <li key={highlight}>{highlight}</li>
             ))}
           </ul>
-        ) : null}
+        )}
 
-        {tags?.length ? (
+        {tags && (
           <ul className="adv-tags" aria-label="担当業務">
             {tags.map((tag) => (
               <li key={tag}>{tag}</li>
             ))}
           </ul>
-        ) : null}
+        )}
 
         {description && <p className="adv-desc">{description}</p>}
-        {images?.length ? <Gallery images={images} /> : null}
+        {images && <Gallery images={images} />}
 
-        {links?.length ? (
+        {links && (
           <ul className="adv-links" aria-label="関連リンク">
             {links.map(({ href, label }) => (
               <li key={href}>
-                <a href={href} target="_blank" rel="noopener noreferrer" className="adv-link-button">
-                  {label} <span aria-hidden="true">↗</span>
-                </a>
+                <ExternalLink href={href}>{label}</ExternalLink>
               </li>
             ))}
           </ul>
-        ) : null}
+        )}
 
         {date && <time className="adv-date">期間: {date}</time>}
       </div>
@@ -70,10 +64,10 @@ export default function AchievementsPage() {
             {achievementSections.map(({ id, items, title }) => (
               <section key={id} className="adv-section">
                 <h2 className="adv-section-heading">{title}</h2>
-                {items.length ? (
+                {items.length > 0 ? (
                   items.map((achievement) => <AchievementNode key={achievement.id} achievement={achievement} />)
                 ) : (
-                  <p className="adv-section-empty">今後、ここに追記します。</p>
+                  <p className="adv-section-empty">準備中</p>
                 )}
               </section>
             ))}
@@ -81,9 +75,7 @@ export default function AchievementsPage() {
         </div>
       </section>
 
-      <Link href="/" className="mc-button compact-button achievements-back-button">
-        タイトルに戻る
-      </Link>
+      <BackToTitle className="achievements-back-button" />
     </main>
   );
 }

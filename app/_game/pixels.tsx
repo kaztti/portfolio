@@ -41,6 +41,26 @@ const items = {
     rows: ["WBWWWWBW", "BWWWWWWB", "WWWWWWWW", "WBWWWWBW", "WWWWWWWW", "WWWWWWWW", "WWWBWWWW", "WWWWWWWW"],
     palette: { W: "#f4f4f4", B: "#4a2e14" },
   },
+  painting: {
+    rows: ["11111111", "1sssssy1", "1ssssyy1", "1sssssy1", "1gsggss1", "1gggggg1", "1gggggg1", "11111111"],
+    palette: { "1": "#8b5a2b", s: "#7ec8f0", y: "#ffe066", g: "#4f9a35" },
+  },
+  bell: {
+    rows: ["...11...", "..1221..", "..1221..", ".122221.", ".122221.", "12222221", "11111111", "...33..."],
+    palette: { "1": "#8a6a10", "2": "#f2c230", "3": "#6b5a3a" },
+  },
+  command: {
+    rows: ["11111111", "12222221", "12311121", "12131121", "12311121", "12111121", "12222221", "11111111"],
+    palette: { "1": "#5a3a22", "2": "#c97b45", "3": "#f0f0f0" },
+  },
+  spyglass: {
+    rows: ["......11", ".....121", "....121.", "...313..", "..313...", ".333....", "333.....", ".3......"],
+    palette: { "1": "#a8d8f0", "2": "#ffffff", "3": "#c27c3a" },
+  },
+  map: {
+    rows: ["11111111", "1ggbbgg1", "1gggbgg1", "1ggrgbb1", "1bggggb1", "1bbggbg1", "1gbbggg1", "11111111"],
+    palette: { "1": "#d8c9a0", g: "#6aaa3a", b: "#3b7dd8", r: "#d02020" },
+  },
 } satisfies Record<string, Sprite>;
 
 export type ItemIcon = keyof typeof items;

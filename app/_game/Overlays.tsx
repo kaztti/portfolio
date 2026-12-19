@@ -5,10 +5,12 @@ import { advancements } from "./advancements";
 import { ItemSprite } from "./pixels";
 import { setState, unlock, useGame, type TimeMode, type Weather } from "./store";
 
-const cycle = <T,>(values: readonly T[], current: T) => values[(values.indexOf(current) + 1) % values.length];
+const nextOf = <T,>(values: readonly T[], current: T) => values[(values.indexOf(current) + 1) % values.length];
 
 const weatherLabels: Record<Weather, string> = { clear: "晴れ", rain: "雨", snow: "雪", thunder: "雷雨" };
 const timeLabels: Record<TimeMode, string> = { auto: "現実と同期", day: "昼", night: "夜" };
+const weatherOrder = Object.keys(weatherLabels) as Weather[];
+const timeOrder = Object.keys(timeLabels) as TimeMode[];
 
 function PauseMenu() {
   const router = useRouter();
@@ -32,7 +34,7 @@ function PauseMenu() {
             type="button"
             className="mc-button"
             onClick={() => {
-              const next = cycle(["clear", "rain", "snow", "thunder"] as const, weather);
+              const next = nextOf(weatherOrder, weather);
               setState({ weather: next });
               if (next !== "clear") unlock("weather");
             }}
@@ -43,7 +45,7 @@ function PauseMenu() {
             type="button"
             className="mc-button"
             onClick={() => {
-              const next = cycle(["auto", "day", "night"] as const, time);
+              const next = nextOf(timeOrder, time);
               setState({ time: next });
               if (next === "night") unlock("night");
             }}

@@ -15,6 +15,14 @@ const biomes: Record<string, string> = {
 
 const facings = ["south (Towards +Z)", "west (Towards -X)", "north (Towards -Z)", "east (Towards +X)"];
 
+function detectBrowser(userAgent: string) {
+  if (/Firefox/.test(userAgent)) return "Firefox";
+  if (/Edg\//.test(userAgent)) return "Edge";
+  if (/Chrome/.test(userAgent)) return "Chrome";
+  if (/Safari/.test(userAgent)) return "Safari";
+  return "Unknown";
+}
+
 function DebugPanel() {
   const pathname = usePathname();
   const leftRef = useRef<HTMLPreElement>(null);
@@ -38,7 +46,7 @@ function DebugPanel() {
     };
 
     const nav = navigator as Navigator & { deviceMemory?: number };
-    const browser = /Firefox/.test(nav.userAgent) ? "Firefox" : /Edg\//.test(nav.userAgent) ? "Edge" : /Chrome/.test(nav.userAgent) ? "Chrome" : /Safari/.test(nav.userAgent) ? "Safari" : "Unknown";
+    const browser = detectBrowser(nav.userAgent);
 
     const tick = (now: number) => {
       frames++;

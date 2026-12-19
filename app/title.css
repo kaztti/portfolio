@@ -1,3 +1,58 @@
+.sign-main {
+  position: relative;
+  width: 100%;
+  max-width: 600px;
+  margin-top: 1.5rem;
+  padding: 1.6rem 2rem 1.7rem;
+  color: #fff8dc;
+  text-align: center;
+  background-color: #4a3220;
+  background-image:
+    repeating-linear-gradient(to bottom, transparent 0 31px, rgba(0, 0, 0, 0.25) 31px 33px),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.03) 0 6px, transparent 6px 15px);
+  border: 4px solid #24170c;
+  box-shadow:
+    inset 4px 4px 0 #6b4a2e,
+    inset -4px -4px 0 #34220f,
+    0 6px 0 rgba(0, 0, 0, 0.4);
+}
+
+.sign-main::before,
+.sign-main::after {
+  content: "";
+  position: absolute;
+  bottom: calc(100% + 4px);
+  width: 8px;
+  height: calc(1.5rem + 4px);
+  background: repeating-linear-gradient(to bottom, #8b8b8b 0 6px, #3a3a3a 6px 9px);
+  border: 2px solid #222;
+}
+
+.sign-main::before {
+  left: 18%;
+}
+
+.sign-main::after {
+  right: 18%;
+}
+
+.home-title {
+  margin: 0;
+  font-size: 1.6rem;
+  line-height: 1.4;
+  color: #ffffff;
+  text-shadow: 3px 3px 0 #1a0f06;
+}
+
+.sign-subtext {
+  margin: 1rem 0 0;
+  color: #f3e6c4;
+  text-shadow: 2px 2px 0 #1a0f06;
+  font-family: var(--font-dot), var(--font-pixel), monospace;
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+
 .title-page {
   gap: 1.5rem;
 }
@@ -15,17 +70,42 @@
 .title-menu .mc-button {
   padding: 0.85rem 0;
   font-size: 1.05rem;
+  position: relative;
+}
+
+.title-new {
+  position: absolute;
+  top: 50%;
+  right: 0.9rem;
+  padding: 0.1rem 0.4rem;
+  color: #fff;
+  font-size: 0.6rem;
+  text-shadow: 1px 1px 0 #600;
+  background: #d02020;
+  border: 2px solid #000;
+  transform: translateY(-50%);
+}
+
+@media (max-width: 767px) {
+  .sign-main {
+    padding: 1.5rem 1rem;
+  }
+
+  .home-title {
+    font-size: 1.25rem;
+  }
+
+  .sign-subtext {
+    font-size: 0.8rem;
+  }
+
+  .title-menu .mc-button {
+    font-size: 0.85rem;
+  }
 }
 
 @media (min-width: 900px) {
   .title-page {
     padding-top: 1.25rem;
-  }
-
-}
-
-@media (max-width: 767px) {
-  .title-menu .mc-button {
-    font-size: 0.85rem;
   }
 }

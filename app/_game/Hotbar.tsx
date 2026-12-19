@@ -4,47 +4,68 @@ import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import { advancements } from "./advancements";
 import { ItemSprite, type ItemIcon } from "./pixels";
-import { setState, unlock, useGame } from "./store";
+import { githubProfileUrl, xProfileUrl } from "../_components/links";
+import { setState, toggleDebug, useGame } from "./store";
 
 type Router = ReturnType<typeof useRouter>;
 
-interface HotbarSlot {
+export interface HotbarSlot {
   label: string;
   icon: ItemIcon;
   href?: string;
   activate: (router: Router) => void;
 }
 
-const openExternal = (url: string) => window.open(url, "_blank", "noopener,noreferrer");
+const pageSlot = (label: string, icon: ItemIcon, href: string): HotbarSlot => ({
+  label,
+  icon,
+  href,
+  activate: (router) => router.push(href),
+});
+
+const linkSlot = (label: string, icon: ItemIcon, url: string): HotbarSlot => ({
+  label,
+  icon,
+  activate: () => window.open(url, "_blank", "noopener,noreferrer"),
+});
 
 export const hotbarSlots: HotbarSlot[] = [
-  { label: "タイトル", icon: "grass", href: "/", activate: (router) => router.push("/") },
-  { label: "プロフィール", icon: "head", href: "/profile", activate: (router) => router.push("/profile") },
-  { label: "スキル", icon: "book", href: "/skills", activate: (router) => router.push("/skills") },
-  { label: "実績", icon: "diamond", href: "/achievements", activate: (router) => router.push("/achievements") },
-  { label: "GitHub", icon: "chest", activate: () => openExternal("https://github.com/kaztti") },
-  { label: "X (Twitter)", icon: "feather", activate: () => openExternal("https://twitter.com/kaz_tti") },
-  { label: "作品一覧", icon: "pickaxe", href: "/works", activate: (router) => router.push("/works") },
-  {
-    label: "デバッグ画面 (F3)",
-    icon: "clock",
-    activate: () => {
-      setState((current) => ({ debug: !current.debug }));
-      unlock("debug");
-    },
-  },
+  pageSlot("タイトル", "grass", "/"),
+  pageSlot("プロフィール", "head", "/profile"),
+  pageSlot("スキル", "book", "/skills"),
+  pageSlot("実績", "diamond", "/achievements"),
+  linkSlot("GitHub", "chest", githubProfileUrl),
+  linkSlot("X (Twitter)", "feather", xProfileUrl),
+  pageSlot("作品一覧", "pickaxe", "/works"),
+  { label: "デバッグ画面 (F3)", icon: "clock", activate: toggleDebug },
   { label: "メニュー (Esc)", icon: "redstone", activate: () => setState({ overlay: "pause" }) },
 ];
+
+export function activateSlot(slot: HotbarSlot, router: Router) {
+  setState({ hintSeen: true });
+  slot.activate(router);
+}
 
 export function Hotbar() {
   const pathname = usePathname();
   const router = useRouter();
   const unlockedCount = useGame((state) => Object.keys(state.unlocked).length);
+  const showHint = useGame((state) => state.hydrated && !state.hintSeen);
   const activeSlot = hotbarSlots.find((slot) => slot.href === pathname);
   const progress = (unlockedCount / advancements.length) * 100;
 
   return (
     <div className="hud">
+      {showHint && (
+        <div className="hud-hint" role="status">
+          <span>
+            ホットバーをクリック、または <kbd>1</kbd>〜<kbd>9</kbd> キーでページを移動できます
+          </span>
+          <button type="button" className="hud-hint-close" onClick={() => setState({ hintSeen: true })} aria-label="ヒントを閉じる">
+            ×
+          </button>
+        </div>
+      )}
       <p key={pathname} className="hud-item-name">
         {activeSlot?.label}
       </p>
@@ -72,7 +93,7 @@ export function Hotbar() {
             aria-label={slot.label}
             aria-current={slot === activeSlot ? "page" : undefined}
             className={`hotbar-slot ${slot === activeSlot ? "is-active" : ""}`}
-            onClick={() => slot.activate(router)}
+            onClick={() => activateSlot(slot, router)}
           >
             {slot.icon === "head" ? (
               <Image src="/face.png" alt="" width={28} height={28} className="hotbar-face" />

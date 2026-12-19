@@ -3,14 +3,20 @@
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect } from "react";
 import { DebugOverlay } from "./DebugOverlay";
-import { Hotbar, hotbarSlots } from "./Hotbar";
+import { activateSlot, Hotbar, hotbarSlots } from "./Hotbar";
 import { Overlays } from "./Overlays";
-import { getState, setState, unlock, useGame, visit } from "./store";
+import { getState, setState, toggleDebug, useGame, visit, type TimeMode } from "./store";
 import { Toasts } from "./Toasts";
 import { WorldCanvas } from "./WorldCanvas";
 
 function isTyping(target: EventTarget | null) {
   return target instanceof HTMLElement && (target.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName));
+}
+
+function isNight(time: TimeMode) {
+  if (time !== "auto") return time === "night";
+  const hour = new Date().getHours();
+  return hour >= 18 || hour < 6;
 }
 
 export function GameShell() {
@@ -25,14 +31,13 @@ export function GameShell() {
 
   useEffect(() => {
     const root = document.documentElement;
-    const resolve = () => {
-      const hour = new Date().getHours();
-      const isNight = time === "night" || (time === "auto" && (hour >= 18 || hour < 6));
-      root.dataset.time = isNight ? "night" : "day";
+    const applyTime = () => {
+      root.dataset.time = isNight(time) ? "night" : "day";
     };
-    resolve();
+
+    applyTime();
     root.dataset.weather = weather;
-    const timer = setInterval(resolve, 60_000);
+    const timer = setInterval(applyTime, 60_000);
     return () => clearInterval(timer);
   }, [time, weather]);
 
@@ -50,18 +55,17 @@ export function GameShell() {
 
       if (event.key === "F3") {
         event.preventDefault();
-        setState((current) => ({ debug: !current.debug }));
-        unlock("debug");
+        toggleDebug();
         return;
       }
-      if (event.key === "l" || event.key === "L") {
+      if (event.key.toLowerCase() === "l") {
         setState({ overlay: "advancements" });
         return;
       }
       const slot = hotbarSlots[Number(event.key) - 1];
       if (slot) {
         event.preventDefault();
-        slot.activate(router);
+        activateSlot(slot, router);
       }
     };
 

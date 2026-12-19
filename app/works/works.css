@@ -13,7 +13,7 @@
 .works-lead {
   margin: 0;
   color: #eee;
-  font-family: "DotGothic16", var(--font-pixel), monospace;
+  font-family: var(--font-dot), var(--font-pixel), monospace;
   font-size: 0.95rem;
   text-shadow: 2px 2px 0 #000;
 }
@@ -53,7 +53,7 @@
 .works-count {
   margin-right: 0.4rem;
   color: #555;
-  font-family: "DotGothic16", var(--font-pixel), monospace;
+  font-family: var(--font-dot), var(--font-pixel), monospace;
   font-size: 0.85rem;
 }
 
@@ -69,12 +69,18 @@
   cursor: pointer;
   background: #8b8b8b;
   border: 2px solid #000;
-  box-shadow: inset 2px 2px 0 rgba(255, 255, 255, 0.3), inset -2px -2px 0 rgba(0, 0, 0, 0.3);
+  box-shadow:
+    inset 2px 2px 0 rgba(255, 255, 255, 0.3),
+    inset -2px -2px 0 rgba(0, 0, 0, 0.3);
 }
 
 .works-arrow:hover:not(:disabled) {
   color: #ffffa0;
   background: #9b9b9b;
+}
+
+.works-carousel-controls.is-hidden .works-arrow {
+  visibility: hidden;
 }
 
 .works-arrow:disabled {
@@ -91,6 +97,7 @@
   padding: 0.75rem;
   overflow-x: auto;
   list-style: none;
+  justify-content: safe center;
   scroll-snap-type: x mandatory;
   scrollbar-color: #8b8b8b #2a2a2a;
   background-color: #202020;
@@ -108,56 +115,18 @@
   flex-direction: column;
   gap: 0.4rem;
   scroll-snap-align: start;
-}
-
-.work-body {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: 0.6rem;
-  padding: 0.9rem 1rem;
-  color: #fff;
-  background: rgba(0, 0, 0, 0.65);
-  border: 2px solid #555;
-}
-
-.work-header {
-  display: flex;
-  align-items: center;
-  gap: 0.65rem;
-}
-
-.work-badge {
-  display: grid;
-  flex-shrink: 0;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  font-family: var(--font-pixel), monospace;
-  font-size: 0.55rem;
-  box-shadow: inset -3px -3px 0 rgba(0, 0, 0, 0.25), inset 3px 3px 0 rgba(255, 255, 255, 0.25);
-}
-
-.work-title {
-  margin: 0;
-  color: #ffff55;
-  font-family: "DotGothic16", var(--font-pixel), monospace;
-  font-size: 1rem;
-  font-weight: normal;
-  line-height: 1.4;
-  text-shadow: 2px 2px 0 #000;
+  scroll-margin: 6rem 1rem;
 }
 
 .work-desc {
   margin: 0;
   color: #e0e0e0;
-  font-family: "DotGothic16", var(--font-pixel), monospace;
+  font-family: var(--font-dot), var(--font-pixel), monospace;
   font-size: 0.88rem;
   line-height: 1.65;
 }
 
-.work-tags,
-.work-links {
+.work-tags {
   display: flex;
   flex-wrap: wrap;
   gap: 0.35rem;
@@ -169,7 +138,7 @@
 .work-tags li {
   padding: 0.05rem 0.45rem;
   color: #fff;
-  font-family: "DotGothic16", var(--font-pixel), monospace;
+  font-family: var(--font-dot), var(--font-pixel), monospace;
   font-size: 0.75rem;
   background: #5a5a5a;
   border: 2px solid #000;
@@ -183,28 +152,117 @@
 }
 
 .work-tweet {
+  position: relative;
   min-height: 200px;
   overflow: hidden;
-  background: #fff;
+  background: #1e1e1e;
   border: 2px solid #000;
+}
+
+.work-tweet.is-loaded {
+  background: #fff;
 }
 
 .work-tweet .twitter-tweet {
   margin: 0 !important;
 }
 
-.work-tweet-link {
+.work-tweet:not(.is-loaded) blockquote.twitter-tweet {
+  display: none;
+}
+
+.work-tweet-placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.8rem;
+  padding: 1.2rem;
   color: #fff;
-  font-family: "DotGothic16", var(--font-pixel), monospace;
-  font-size: 0.8rem;
-  text-shadow: 1px 1px 0 #000;
+  font-family: var(--font-dot), var(--font-pixel), monospace;
+  text-decoration: none;
+}
+
+.work-tweet-title {
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.work-tweet-status {
+  color: #aaa;
+  font-size: 0.75rem;
+}
+
+.work-tweet.is-loading .work-tweet-status {
+  animation: work-tweet-blink 1s steps(2) infinite;
+}
+
+.work-tweet.is-failed .work-tweet-status {
+  color: #7ec8f0;
 }
 
 .works-hint {
   margin: 0.6rem 0 0;
   color: #555;
-  font-family: "DotGothic16", var(--font-pixel), monospace;
+  font-family: var(--font-dot), var(--font-pixel), monospace;
   font-size: 0.75rem;
+}
+
+.work-caption {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.6rem 0.2rem 0;
+}
+
+.work-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.work-meta .work-date {
+  margin: 0;
+  white-space: nowrap;
+}
+
+.work-card:target .work-tweet {
+  outline: 3px solid #ffff55;
+  outline-offset: 3px;
+}
+
+.work-status {
+  width: fit-content;
+  margin: 0;
+  padding: 0.05rem 0.5rem;
+  color: #3f3f00;
+  font-family: var(--font-dot), var(--font-pixel), monospace;
+  font-size: 0.75rem;
+  background: #ffff55;
+  border: 2px solid #000;
+}
+
+.work-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@keyframes work-tweet-blink {
+  50% {
+    opacity: 0.4;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .work-tweet.is-loading .work-tweet-status {
+    animation: none;
+  }
 }
 
 @media (max-width: 767px) {
